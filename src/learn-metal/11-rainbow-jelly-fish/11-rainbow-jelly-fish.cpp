@@ -200,6 +200,11 @@ public:
     MTL::Device* _pDevice;
     Renderer* _pRenderer;
 
+    virtual void applicationWillFinishLaunching(NS::Notification* pNotification) override {
+        NS::Application* pApp = reinterpret_cast<NS::Application*>(pNotification->object());
+        pApp->setActivationPolicy(NS::ActivationPolicy::ActivationPolicyRegular);
+    }
+
     virtual void applicationDidFinishLaunching(NS::Notification* pNotification) override {
         CGRect frame = { {100.0, 100.0}, {800.0, 600.0} };
 
